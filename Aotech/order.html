@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Important to make website responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AOTECH online ord Website</title>
+
+    <!-- Link our CSS file -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .autocomplete-suggestions {
+            position: absolute;
+            border: 1px solid #ccc;
+            background: white;
+            max-height: 200px;
+            overflow-y: auto;
+            width: 100%;
+            z-index: 1000;
+            display: none;
+        }
+        .autocomplete-suggestions div {
+            padding: 8px;
+            cursor: pointer;
+        }
+        .autocomplete-suggestions div:hover {
+            background: #f0f0f0;
+        }
+        .order-layout {
+            display: flex;
+            justify-content: space-between;
+            margin: 5%;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-sizing: border-box;
+            min-height: 300px;
+        }
+        .sidebar {
+            width: 30%;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2%;
+            border-radius: 5px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        .center-container {
+            width: 60%;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2%;
+            border-radius: 5px;
+            overflow-y: auto;
+            max-height: 400px;
+        }
+        .order-form {
+            width: 50%;
+            margin: 5% auto;
+        }
+        #selected-foods-list {
+            list-style: none;
+            padding: 0;
+        }
+        #selected-foods-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1%;
+        }
+        .remove-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 2px 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Section Starts Here -->
+    <section class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="#" title="Logo">
+                    <img src="images/logo.png" alt="Restaurant Logo" class="img-responsive">
+                </a>
+            </div>
+
+            <div class="menu text-right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="foods.html">Foods</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="clearfix"></div>
+        </div>
+    </section>
+
+    <!-- fOOD sEARCH Section Starts Here -->
+    <section class="food-search">
+        <div class="container">
+            
+            <h2 class="text-center text-white">Fill this form to confirm your order.</h2>
+
+            <div class="order-layout">
+                <div class="sidebar">
+                    <h3>Selected Foods</h3>
+                    <ul id="selected-foods-list"></ul>
+                    <p>Total: $<span id="total-price">0</span></p>
+                </div>
+                <div class="center-container">
+                    <h3>Add/Remove Foods</h3>
+                    <select id="food-select" class="input-responsive">
+                        <option value="">Select Food</option>
+                    </select>
+                    <button id="add-food-btn" class="btn btn-primary">Add Food</button>
+                </div>
+            </div>
+
+            <form action="#" class="order-form">
+                <fieldset>
+                    <legend>Customer Details</legend>
+                    <div class="order-label">Full Name</div>
+                    <input type="text" name="full-name" placeholder="E.g. Addrianne laz" class="input-responsive" required>
+
+                    <div class="order-label">Phone Number</div>
+                    <input type="tel" name="contact" placeholder="E.g. 9843xxxxxx" class="input-responsive" required>
+
+                    <div class="order-label">Email</div>
+                    <input type="email" name="email" placeholder="E.g. crys@gmail.com" class="input-responsive" required>
+
+                    <input type="submit" name="submit" value="Confirm Order" class="btn btn-primary">
+                </fieldset>
+            </form>
+
+        </div>
+    </section>
+
+    <!-- social Section Starts Here -->
+    <section class="social">
+        <div class="container text-center">
+            <ul>
+                <li>
+                    <a href="https://www.facebook.com/"><img src="https://img.icons8.com/fluent/50/000000/facebook-new.png"/></a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/"><img src="https://img.icons8.com/fluent/48/000000/instagram-new.png"/></a>
+                </li>
+                <li>
+                    <a href="https://www.tiktok.com/"><img src="https://img.icons8.com/fluent/48/000000/tiktok.png"/></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- footer Section Starts Here -->
+    <section class="footer">
+        <div class="container text-center">
+            
+        </div>
+    </section>
+
+    <script>
+        const foodPrices = {
+            "Plain Burger": 20,
+            "Cheese Burger": 25,
+            "BBQ Fries": 40,
+            "Cheese Fries": 30,
+            "Sour Fries": 35,
+            "Chocolate Shake": 40,
+            "Mango Shake": 50,
+            "Oreo Shake": 45
+        };
+
+        const foods = Object.keys(foodPrices);
+        let selectedFoods = [];
+
+        const foodSelect = document.getElementById('food-select');
+        const addFoodBtn = document.getElementById('add-food-btn');
+        const selectedFoodsList = document.getElementById('selected-foods-list');
+        const totalPriceEl = document.getElementById('total-price');
+        const orderForm = document.querySelector('.order-form');
+
+        // Populate select options
+        foods.forEach(food => {
+            const option = document.createElement('option');
+            option.value = food;
+            option.textContent = food;
+            foodSelect.appendChild(option);
+        });
+
+        // Add food
+        addFoodBtn.addEventListener('click', () => {
+            const selectedFood = foodSelect.value;
+            if (selectedFood) {
+                const existing = selectedFoods.find(item => item.name === selectedFood);
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    selectedFoods.push({ name: selectedFood, quantity: 1 });
+                }
+                updateDisplay();
+            }
+        });
+
+        // Update display
+        function updateDisplay() {
+            selectedFoodsList.innerHTML = '';
+            let total = 0;
+            selectedFoods.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `${item.name} - Qty: ${item.quantity} - $${foodPrices[item.name] * item.quantity} <button class="remove-btn" data-index="${index}">Remove</button>`;
+                selectedFoodsList.appendChild(li);
+                total += foodPrices[item.name] * item.quantity;
+            });
+            totalPriceEl.textContent = total;
+        }
+
+        // Remove food
+        selectedFoodsList.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-btn')) {
+                const index = e.target.dataset.index;
+                selectedFoods.splice(index, 1);
+                updateDisplay();
+            }
+        });
+
+        // Form submit
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (selectedFoods.length === 0) {
+                alert('Please select at least one food.');
+                return;
+            }
+            alert('Your order is successfully ordered');
+        });
+
+        // Initialize with URL param if present
+        const urlParams = new URLSearchParams(window.location.search);
+        const foodName = urlParams.get('name');
+        if (foodName && foodPrices[foodName]) {
+            selectedFoods.push({ name: foodName, quantity: 1 });
+            updateDisplay();
+        }
+    </script>
+
+</body>
+</html>

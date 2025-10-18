@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JIE JAI COH Login</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="graphic-side">
+      <h1>Jie Jai Coh</h1>
+      <div class="burger-icon"><i class="fas fa-hamburger"></i></div>
+      <p>Welcome back! Log in to order your favorite burgers, fries, and shakes.</p>
+    </div>
+
+    <div class="form-side">
+      <form id="login-form" class="form active">
+        <h2>Welcome Back!</h2>
+        <div id="login-message" class="message"></div>
+
+        <div class="input-group">
+          <label for="login-email"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="login-email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="login-password"><i class="fas fa-lock"></i> Password</label>
+          <div class="password-input-container">
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+            <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+
+        <div class="remember-forgot">
+          <div class="remember-me">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">Remember me</label>
+          </div>
+          <div class="forgot-link"><a href="forgot-password.php">Forgot password?</a></div>
+        </div>
+
+        <button  type="submit" class="btn" id="login-btn">Log in</button>
+
+        <div class="forgot-link">
+          <a href="register.html">Don't have an account? Register</a>
+        </div>
+
+
+      </form>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

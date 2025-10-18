@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Website</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Perfect Size Explore Foods Section */
+        
+        
+        .categories {
+            padding: 50px 0;
+            background: #f8f9fa;
+        }
+        
+        .categories h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .categories-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .category-section {
+            margin-bottom: 25px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        
+        .category-header:hover {
+            background: #2980b9;
+        }
+        
+        .category-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+        
+        .category-arrow {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-arrow.active {
+            transform: rotate(180deg);
+        }
+        
+        .category-items {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            background: white;
+        }
+        
+        .category-items.active {
+            display: grid;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .category-item {
+            text-align: center;
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .category-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-item img {
+            width: 100%;
+            height: 160px; /* Perfect size - not too big, not too small */
+            object-fit: cover;
+        }
+        
+        .category-item-content {
+            padding: 15px;
+        }
+        
+        
+        .item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .price {
+            font-weight: 700;
+            color: #e74c3c;
+            font-size: 1.2rem;
+        }
+        
+        .price::before {
+            content: '₱';
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .categories h2 {
+                font-size: 1.8rem;
+            }
+            
+            .category-items {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 20px;
+            }
+            
+            .category-header {
+                padding: 15px 20px;
+            }
+            
+            .category-header h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar Section Starts Here - UNCHANGED -->
+    <section class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="#" title="Logo">
+                    <img src="images/logo.png" alt="AOTECH Logo" class="img-responsive">
+                </a>
+            </div>
+
+            <div class="menu text-right">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="categories.html">Categories</a></li>
+                    <li><a href="foods.php">Menu</a></li>
+                    <li><a href="code/index.php">Order</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="clearfix"></div>
+        </div>
+    </section>
+  
+    <!-- Perfect Size Explore Foods Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="text-center">EXPLORE FOODS</h2>
+            
+            <div class="categories-container">
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('burgers')">
+                        <h3>Burgers</h3>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-items" id="burgers">
+                        <div class="category-item">
+                            <img src="images/Plain_burg.png" alt="Plain Burger">
+                            <div class="category-item-content">
+                                <p class="item-name">Plain Burger</p>
+                                <p class="price">20</p>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <img src="images/Cheese_burg.png" alt="Cheese Burger">
+                            <div class="category-item-content">
+                                <p class="item-name">Cheese Burger</p>
+                                <p class="price">25</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('fries')">
+                        <h3>French Fries</h3>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-items" id="fries">
+                        <div class="category-item">
+                            <img src="images/bbq fries.png" alt="BBQ Fries">
+                            <div class="category-item-content">
+                                <p class="item-name">BBQ Fries</p>
+                                <p class="price">40</p>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <img src="images/cheese fries.png" alt="Cheese Fries">
+                            <div class="category-item-content">
+                                <p class="item-name">Cheese Fries</p>
+                                <p class="price">30</p>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <img src="images/Sour Fries.png" alt="Sour Cream Fries">
+                            <div class="category-item-content">
+                                <p class="item-name">Sour Cream Fries</p>
+                                <p class="price">35</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-section">
+                    <div class="category-header" onclick="toggleCategory('shakes')">
+                        <h3>Shakes</h3>
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-items" id="shakes">
+                        <div class="category-item">
+                            <img src="images/Oreo Shake.png" alt="Oreo Shake">
+                            <div class="category-item-content">
+                                <p class="item-name">Oreo Shake</p>
+                                <p class="price">45</p>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <img src="images/Mango Shake.png" alt="Mango Shake">
+                            <div class="category-item-content">
+                                <p class="item-name">Mango Shake</p>
+                                <p class="price">50</p>
+                            </div>
+                        </div>
+                        <div class="category-item">
+                            <img src="images/Chocolate Shake.png" alt="Chocolate Shake">
+                            <div class="category-item-content">
+                                <p class="item-name">Chocolate Shake</p>
+                                <p class="price">40</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Section Starts Here - UNCHANGED -->
+    <section class="social">
+        <div class="container text-center">
+            <ul>
+                <li>
+                    <a href="https://www.facebook.com/"><img src="https://img.icons8.com/fluent/50/000000/facebook-new.png"/></a>
+                </li>
+                <li>
+                    <a href="https://www.instagram.com/"><img src="https://img.icons8.com/fluent/48/000000/instagram-new.png"/></a>
+                </li>
+                <li>
+                    <a href="https://www.tiktok.com/"><img src="https://img.icons8.com/fluent/48/000000/tiktok.png"/></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer Section - UNCHANGED -->
+    <section class="footer">
+        <div class="container text-center">
+            <p>All rights reserved. Designed By <a href="#">AOTECH</a></p>
+        </div>
+    </section>
+
+    <script>
+        function toggleCategory(categoryId) {
+            const categoryItems = document.getElementById(categoryId);
+            const arrow = categoryItems.previousElementSibling.querySelector('.category-arrow');
+
+            categoryItems.classList.toggle('active');
+            arrow.classList.toggle('active');
+        }
+
+        // Auto-expand the first category on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstCategory = document.querySelector('.category-section');
+            if (firstCategory) {
+                const firstCategoryItems = firstCategory.querySelector('.category-items');
+                const firstArrow = firstCategory.querySelector('.category-arrow');
+                
+                firstCategoryItems.classList.add('active');
+                firstArrow.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger Joint - Register</title>
+  <link rel="stylesheet" href="register.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="graphic-side">
+      <h1>Jie Jai Coh</h1>
+      <div class="burger-icon"><i class="fas fa-hamburger"></i></div>
+      <p>Create an account and start ordering your favorite meals today!</p>
+    </div>
+
+    <div class="form-side">
+      <form id="register-form" class="form active">
+        <h2>Create Account</h2>
+        <div id="register-message" class="message"></div>
+
+        <div class="input-group">
+          <label for="register-name"><i class="fas fa-user"></i> Full Name</label>
+          <input type="text" id="register-name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+          <label for="register-email"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="register-email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="register-password"><i class="fas fa-lock"></i> Password</label>
+          <div class="password-input-container">
+            <input type="password" id="register-password" placeholder="Create a strong password" required>
+            <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+          </div>
+          <div class="password-requirements">
+            <div id="length" class="requirement unmet"><i class="fas fa-circle"></i> At least 8 characters</div>
+            <div id="uppercase" class="requirement unmet"><i class="fas fa-circle"></i> One uppercase</div>
+            <div id="lowercase" class="requirement unmet"><i class="fas fa-circle"></i> One lowercase</div>
+            <div id="number" class="requirement unmet"><i class="fas fa-circle"></i> One number</div>
+            <div id="special" class="requirement unmet"><i class="fas fa-circle"></i> One special character</div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="register-confirm-password"><i class="fas fa-lock"></i> Confirm Password</label>
+          <div class="password-input-container">
+            <input type="password" id="register-confirm-password" placeholder="Confirm your password" required>
+            <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+          </div>
+          <div id="confirm-message" class="password-requirements"></div>
+        </div>
+
+        <button type="submit" class="btn" id="register-btn">Register</button>
+
+        <div class="forgot-link">
+          <a href="login.html">Already have an account? Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>
